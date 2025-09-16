@@ -1,87 +1,110 @@
-/* App Container */
+/* General app container */
 .app-container {
-  font-family: Arial, sans-serif;
-  max-width: 600px;
-  margin: 30px auto;
+  max-width: 500px;
+  margin: 50px auto;
   padding: 20px;
+  background: #ffffff;
   border-radius: 12px;
-  background: #f9f9f9;
-  color: #2c3e50;
-  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
   text-align: center;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
-/* Input Row */
+/* Heading */
+.app-container h1 {
+  color: #333;
+  margin-bottom: 20px;
+}
+
+/* Input row */
 .input-row {
   display: flex;
   justify-content: center;
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 }
 
-input {
-  padding: 10px;
-  border-radius: 6px;
-  border: 1px solid #ccc;
-  margin-right: 6px;
+.input-row input {
   flex: 1;
+  padding: 10px;
+  border: 2px solid #ddd;
+  border-radius: 8px 0 0 8px;
+  outline: none;
+  font-size: 16px;
+  transition: 0.3s;
 }
 
-button {
-  padding: 10px 16px;
+.input-row input:focus {
+  border-color: #4cafef;
+}
+
+/* Add button */
+.input-row button {
+  padding: 10px 20px;
   border: none;
-  border-radius: 6px;
-  background: #27ae60;
+  background: #4cafef;
   color: white;
+  font-size: 16px;
   cursor: pointer;
-  font-weight: bold;
+  border-radius: 0 8px 8px 0;
+  transition: background 0.3s;
 }
 
-button:hover {
-  background: #2ecc71;
+.input-row button:hover {
+  background: #3b8ed8;
 }
 
-/* Todo List */
+/* Todo list */
 ul {
   list-style: none;
   padding: 0;
 }
 
-.todo-item {
+/* Todo item */
+li {
+  background: #f9f9f9;
+  margin: 10px 0;
+  padding: 12px 15px;
+  border-radius: 8px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 14px;
-  margin: 8px 0;
-  background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  transition: 0.3s;
 }
 
-.todo-item.completed span {
+li:hover {
+  background: #f1f1f1;
+}
+
+/* Todo text */
+li span {
+  cursor: pointer;
+  flex: 1;
+  text-align: left;
+  font-size: 16px;
+  color: #333;
+  transition: 0.3s;
+}
+
+li span.completed {
   text-decoration: line-through;
-  color: #888;
+  color: #999;
 }
 
-/* Delete Button */
-.todo-item button {
-  background: #e74c3c;
+/* Delete button */
+li button {
+  background: #ff4d4d;
   border: none;
+  color: white;
   padding: 6px 12px;
   border-radius: 6px;
-  color: white;
   cursor: pointer;
+  transition: 0.3s;
 }
 
-.todo-item button:hover {
-  background: #c0392b;
+li button:hover {
+  background: #e33a3a;
 }
 
-/* Footer */
-footer {
-  margin-top: 20px;
-  font-size: 14px;
-  color: #2d3436;
-}
 
 
 

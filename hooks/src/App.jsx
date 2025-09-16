@@ -1,17 +1,21 @@
 import React, { useReducer, useState } from "react";
 import TodoItem from "./components/TodoItem";
 
-
 function todoReducer(state, action) {
   switch (action.type) {
     case "ADD":
-      return [...state, { id: Date.now(), text: action.payload, completed: false }];
+      return [
+        ...state,
+        { id: Date.now(), text: action.payload, completed: false },
+      ];
     case "TOGGLE":
-      return state.map(todo =>
-        todo.id === action.payload ? { ...todo, completed: !todo.completed } : todo
+      return state.map((todo) =>
+        todo.id === action.payload
+          ? { ...todo, completed: !todo.completed }
+          : todo
       );
     case "DELETE":
-      return state.filter(todo => todo.id !== action.payload);
+      return state.filter((todo) => todo.id !== action.payload);
     default:
       return state;
   }
@@ -19,30 +23,29 @@ function todoReducer(state, action) {
 
 export default function App() {
   const [todos, dispatch] = useReducer(todoReducer, []);
-  const [input, setInput] = useState("");
+  const [Input, setInput] = useState("");
 
-  const addTodo = () => {
-    if (!input.trim()) return;
-    dispatch({ type: "ADD", payload: input });
+  const addtodo = () => {
+    if (!Input.trim()) return;
+    dispatch({ type: "ADD", payload: Input });
     setInput("");
   };
 
   return (
     <div className="app-container">
-      <h1>To-Do App</h1>
-
+      <h1>To-Do-App</h1>
       <div className="input-row">
         <input
           type="text"
-          value={input}
+          value={Input}
           placeholder="Enter todo..."
           onChange={(e) => setInput(e.target.value)}
         />
-        <button onClick={addTodo}>Add</button>
+        <button onClick={addtodo}>Add</button>
       </div>
 
       <ul>
-        {todos.map(todo => (
+        {todos.map((todo) => (
           <TodoItem
             key={todo.id}
             todo={todo}
@@ -54,4 +57,5 @@ export default function App() {
     </div>
   );
 }
+
 
